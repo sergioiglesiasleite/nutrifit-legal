@@ -1,43 +1,336 @@
 <!doctype html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nutreefit — Legal</title>
-<style>
-:root { color-scheme: light dark; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  max-width: 720px; margin: 0 auto; padding: 32px 20px 80px;
-  line-height: 1.6; color: #1e293b; background: #f8fafc;
-}
-@media (prefers-color-scheme: dark) {
-  body { color: #e2e8f0; background: #0f172a; }
-  .card { background: #1e293b !important; border-color: #334155 !important; }
-  .notice { background: #451a03 !important; border-color: #78350f !important; color: #fcd34d !important; }
-  a { color: #a78bfa !important; }
-}
-h1 { font-size: 24px; font-weight: 900; margin: 0 0 4px; }
-.updated { font-size: 13px; color: #94a3b8; margin-bottom: 28px; }
-h2 { font-size: 17px; font-weight: 800; margin: 28px 0 8px; }
-p { font-size: 14px; margin: 8px 0; }
-ul { margin: 8px 0; padding-left: 20px; }
-li { font-size: 14px; margin: 4px 0; }
-.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 12px 0; }
-.notice { margin-top: 24px; padding: 14px 16px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 12px; }
-.lang-switch { font-size: 13px; margin-bottom: 20px; }
-.lang-switch a { margin-right: 12px; }
-a { color: #7c3aed; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutreefit — Resuelve tu semana</title>
+  <meta name="description"
+    content="Nutreefit te planifica la semana: menú, lista de la compra, recetas y entrenamiento. Y no lo haces solo.">
+  <meta property="og:title" content="Nutreefit">
+  <meta property="og:description" content="No apuntes tu semana. Resuélvela — y no la hagas solo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nutreefit.com">
+  <!--
+  Landing provisional. nutreefit.com acabará sirviendo la app web; mientras
+  tanto esto cubre tres requisitos a la vez:
+    1. La página de soporte que exige Apple (no le vale solo un email).
+    2. El hogar público de los documentos legales.
+    3. La lista de espera, que además tiene que producir los 12 testers que
+       Google pide para dar acceso a producción (ver MARKETING.md §7).
+
+  Estática a propósito: sin build, sin dependencias, sin framework. Cuando
+  llegue la app web se sustituye este archivo y ya está.
+
+  NO la genera scripts/build-legal-pages.py — ese escribe legal.html.
+-->
+  <style>
+    :root {
+      --forest: #0E3B28;
+      --mint: #8FDCA9;
+      --leaf: #2E9B63;
+      --ink: #0E2018;
+      --ink-soft: #4A5F55;
+      --paper: #F2F5F1;
+      --card: #FFFFFF;
+      --rule: #DCE5DD;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #E2EBE5;
+        --ink-soft: #9BB0A5;
+        --paper: #091512;
+        --card: #0F201A;
+        --rule: #1E2E26;
+        --leaf: #5FC38B;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    header {
+      padding: 72px 0 8px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .logo span {
+      color: var(--leaf);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin: 40px 0 20px;
+      text-wrap: balance;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      margin: 0 0 36px;
+      max-width: 34em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type=email] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 13px 15px;
+      font-size: 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    input[type=email]:focus-visible {
+      outline: 2px solid var(--leaf);
+      outline-offset: 1px;
+    }
+
+    button {
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--forest);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--leaf);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--leaf);
+      outline-offset: 2px;
+    }
+
+    .msg {
+      margin: 14px 0 0;
+      font-size: .92rem;
+      min-height: 1.4em;
+    }
+
+    .msg.ok {
+      color: var(--leaf);
+    }
+
+    .msg.err {
+      color: #C0492B;
+    }
+
+    .fine {
+      font-size: .8rem;
+      color: var(--ink-soft);
+      margin-top: 14px;
+    }
+
+    ul.feat {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 36px;
+    }
+
+    ul.feat li {
+      padding: 9px 0 9px 30px;
+      position: relative;
+      color: var(--ink-soft);
+    }
+
+    ul.feat li::before {
+      content: "🌱";
+      position: absolute;
+      left: 0;
+    }
+
+    a {
+      color: var(--leaf);
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      margin-top: 48px;
+      padding-top: 24px;
+      font-size: .88rem;
+      color: var(--ink-soft);
+    }
+
+    footer a {
+      display: inline-block;
+      margin-right: 16px;
+    }
+  </style>
 </head>
+
 <body>
-<h1>Nutreefit</h1>
-<div class="updated">Documentos legales</div>
-<ul>
-  <li><a href="privacy-es.html">Política de Privacidad (Español)</a></li>
-  <li><a href="privacy-en.html">Privacy Policy (English)</a></li>
-  <li><a href="terms-es.html">Términos de Servicio (Español)</a></li>
-  <li><a href="terms-en.html">Terms of Service (English)</a></li>
-</ul>
+  <div class="wrap">
+
+    <header>
+      <div class="logo">Nutree<span>fit</span></div>
+    </header>
+
+    <h1>No apuntes tu semana.<br>Resuélvela.</h1>
+    <p class="lede">Nutreefit te genera el menú, la lista de la compra, las recetas y el entrenamiento. Y te busca con
+      quién hacerlo, porque solo casi nadie aguanta.</p>
+
+    <ul class="feat">
+      <li>Menú de varios días ajustado a tus objetivos</li>
+      <li>Lista de la compra hecha, no otra cosa que apuntar</li>
+      <li>Recetas paso a paso y recetario que se queda contigo</li>
+      <li>Entrenamientos y gente cerca con quien entrenar</li>
+    </ul>
+
+    <div class="card">
+      <h2>Todavía no está publicada</h2>
+      <p>Estamos rematándola. Déjanos tu correo y te avisamos el día que salga — nada más, y solo una vez.</p>
+      <form id="wl" novalidate>
+        <input type="email" id="email" placeholder="tu@correo.com" required autocomplete="email"
+          aria-label="Tu correo electrónico">
+        <button type="submit" id="btn">Avísame</button>
+      </form>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="fine">Solo lo usamos para avisarte del lanzamiento. Ni spam ni cesión a terceros — puedes pedir que lo
+        borremos escribiendo a soporte.</p>
+    </div>
+
+    <div class="card">
+      <h2>Soporte</h2>
+      <p>¿Dudas, problemas o algo que no funciona? Escríbenos y contestamos.</p>
+      <p style="margin:0"><a href="mailto:soporte@nutreefit.com">soporte@nutreefit.com</a></p>
+    </div>
+
+    <footer>
+      <a href="privacy-es.html">Privacidad</a>
+      <a href="terms-es.html">Términos</a>
+      <a href="legal.html">Legal (ES/EN)</a>
+      <p style="margin-top:16px">© 2026 Nutreefit · Sergio Iglesias Leite</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ---------------------------------------------------------------------------
+    // RELLENAR ANTES DE PUBLICAR (los dos valores están en el .env del proyecto):
+    //   SUPABASE_URL      -> EXPO_PUBLIC_SUPABASE_URL
+    //   SUPABASE_ANON_KEY -> EXPO_PUBLIC_SUPABASE_ANON_KEY
+    //
+    // La clave anon es pública por diseño (ya viaja dentro de la app), y la tabla
+    // `waitlist` tiene RLS que permite INSERT pero NO SELECT: nadie puede leer la
+    // lista de correos aunque conozca la URL. Ver database/waitlist_2026-08-15.sql.
+    // ---------------------------------------------------------------------------
+    const SUPABASE_URL = 'https://pnmgvkxxwflovdgfbeqe.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubWd2a3h4d2Zsb3ZkZ2ZiZXFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMTkwMzMsImV4cCI6MjA5OTc5NTAzM30.zKl-JZI4DrYBjHyzv3VA0Isw87mfs7rXeaCS1N1emxU';
+
+    const form = document.getElementById('wl');
+    const input = document.getElementById('email');
+    const btn = document.getElementById('btn');
+    const msg = document.getElementById('msg');
+
+    function say(text, kind) {
+      msg.textContent = text;
+      msg.className = 'msg ' + (kind || '');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+        say('Ese correo no parece válido. Revísalo.', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      say('Un momento…');
+
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+            'Prefer': 'return=minimal',
+          },
+          body: JSON.stringify({
+            email: email,
+            source: new URLSearchParams(location.search).get('src'),
+            locale: navigator.language || null,
+          }),
+        });
+
+        // 409 = índice único: ya estaba apuntado. Para quien lo escribe el
+        // resultado es el mismo (está en la lista), así que decirle que ha
+        // fallado solo le haría dudar y volver a intentarlo.
+        if (res.ok || res.status === 409) {
+          form.style.display = 'none';
+          say('Hecho. Te avisamos en cuanto salga.', 'ok');
+          return;
+        }
+        throw new Error('HTTP ' + res.status);
+      } catch (err) {
+        btn.disabled = false;
+        say('No hemos podido guardarlo. Inténtalo de nuevo o escríbenos a soporte@nutreefit.com.', 'err');
+      }
+    });
+  </script>
 </body>
+
 </html>
